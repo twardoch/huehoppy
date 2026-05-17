@@ -36,46 +36,39 @@ This document explains how to set up the development environment, run tests, cre
 
 - Python 3.8 or higher
 - Git
-- Make (optional, for convenience)
+- Make (optional)
 
 ### Manual Setup
 
-If you prefer to set up manually instead of using the `dev-setup.sh` script:
+If you prefer manual setup over `dev-setup.sh`:
 
 ```bash
-# Create virtual environment
 python -m venv venv
 source venv/bin/activate
-
-# Install in development mode
 pip install -e ".[dev,test,all]"
-
-# Install pre-commit hooks
 pre-commit install
-
-# Make scripts executable
 chmod +x scripts/*.sh
 ```
 
-## Git Tag-based Semversioning
+## Git Tag-based Versioning
 
 This project uses `setuptools-scm` for automatic version management based on git tags.
 
 ### How It Works
 
-1. **Version Detection**: The version is automatically determined from git tags
-2. **Development Versions**: Between releases, versions include the commit hash
-3. **Release Versions**: Tagged versions are clean (e.g., `1.0.0`)
+1. **Version Detection**: Version determined from git tags
+2. **Development Versions**: Include commit hash between releases
+3. **Release Versions**: Clean versions from tags (e.g., `1.0.0`)
 
 ### Version Examples
 
-- `1.0.0` - Clean release from tag `v1.0.0`
-- `1.0.1.dev3+g1234567` - Development version (3 commits after v1.0.0)
-- `1.0.1.dev3+g1234567.dirty` - Development version with uncommitted changes
+- `1.0.0` - Release from tag `v1.0.0`
+- `1.0.1.dev3+g1234567` - 3 commits after v1.0.0
+- `1.0.1.dev3+g1234567.dirty` - Uncommitted changes present
 
 ### Creating Releases
 
-Use the release script which handles everything automatically:
+Use the release script:
 
 ```bash
 ./scripts/release.sh
@@ -91,21 +84,14 @@ This will:
 
 ### Manual Release Process
 
-If you need to create a release manually:
+Manual release steps:
 
 ```bash
-# 1. Ensure clean working directory
-git status
-
-# 2. Create and push tag
+git status  # Ensure clean working directory
 git tag -a v1.0.0 -m "Release version 1.0.0"
 git push origin v1.0.0
-
-# 3. Build and test
 ./scripts/build.sh
 ./scripts/test.sh
-
-# 4. Upload to PyPI (if configured)
 twine upload dist/*
 ```
 
@@ -114,30 +100,23 @@ twine upload dist/*
 ### Running Tests
 
 ```bash
-# Run all tests
-./scripts/test.sh
-
-# Run specific test file
-pytest tests/test_core.py -v
-
-# Run with coverage
-pytest --cov=huehoppy --cov-report=html
-
-# Run integration tests only
-pytest tests/test_integration.py -v
+./scripts/test.sh           # Run all tests
+pytest tests/test_core.py -v  # Run specific test file
+pytest --cov=huehoppy --cov-report=html  # Run with coverage
+pytest tests/test_integration.py -v  # Run integration tests only
 ```
 
 ### Test Categories
 
-- **Unit Tests**: Test individual components (`test_core.py`, `test_algorithms.py`)
-- **Integration Tests**: Test end-to-end workflows (`test_integration.py`)
-- **CLI Tests**: Test command-line interface (`test_cli.py`)
+- **Unit Tests**: Individual components (`test_core.py`, `test_algorithms.py`)
+- **Integration Tests**: End-to-end workflows (`test_integration.py`)
+- **CLI Tests**: Command-line interface (`test_cli.py`)
 
 ### Writing Tests
 
-1. **Test Structure**: Follow the existing patterns in the `tests/` directory
-2. **Fixtures**: Use fixtures from `conftest.py` for common test data
-3. **Naming**: Use descriptive test names that explain what's being tested
+1. **Test Structure**: Follow existing patterns in `tests/`
+2. **Fixtures**: Use fixtures from `conftest.py`
+3. **Naming**: Descriptive names explaining what's tested
 4. **Coverage**: Aim for >85% test coverage
 
 ## Building
@@ -148,7 +127,7 @@ pytest tests/test_integration.py -v
 ./scripts/build.sh
 ```
 
-This creates:
+Creates:
 - Source distribution (`.tar.gz`)
 - Wheel distribution (`.whl`)
 
@@ -158,29 +137,24 @@ This creates:
 ./scripts/build-binaries.sh
 ```
 
-This creates platform-specific binaries using PyInstaller.
+Creates platform-specific binaries using PyInstaller.
 
 ### Docker Images
 
 ```bash
-# Build Docker image
-docker build -t huehoppy:latest .
-
-# Run in container
-docker run --rm huehoppy:latest --help
+docker build -t huehoppy:latest .  # Build Docker image
+docker run --rm huehoppy:latest --help  # Run in container
 ```
 
 ## Continuous Integration
 
 ### GitHub Actions Setup
 
-Due to GitHub security restrictions, workflow files cannot be automatically created. Set them up manually:
+GitHub security restrictions prevent automatic workflow creation. Set up manually:
 
 ```bash
-# Use the setup script
 ./scripts/setup-github-actions.sh
-
-# Or manually copy files
+# Or manually:
 mkdir -p .github/workflows
 cp github-workflows/*.yml .github/workflows/
 git add .github/workflows/
@@ -188,15 +162,15 @@ git commit -m "Add GitHub Actions workflows"
 git push origin <branch-name>
 ```
 
-For detailed setup instructions, see [GITHUB_ACTIONS_SETUP.md](GITHUB_ACTIONS_SETUP.md).
+See [GITHUB_ACTIONS_SETUP.md](GITHUB_ACTIONS_SETUP.md) for detailed instructions.
 
 ### GitHub Actions Workflows
 
-The project includes three main workflows:
+Three main workflows:
 
 1. **CI Workflow** (`.github/workflows/ci.yml`)
    - Runs on push/PR to main/develop
-   - Tests on multiple Python versions and platforms
+   - Tests multiple Python versions and platforms
    - Linting, type checking, security scans
    - Documentation building
 
@@ -213,13 +187,10 @@ The project includes three main workflows:
 
 ### Local CI Testing
 
-Test the CI pipeline locally using `act`:
+Test CI pipeline locally with `act`:
 
 ```bash
-# Install act
 curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
-
-# Run CI tests locally
 act -j test
 ```
 
@@ -227,7 +198,7 @@ act -j test
 
 ### Pre-commit Hooks
 
-Pre-commit hooks run automatically before each commit:
+Pre-commit hooks run before each commit:
 
 - **ruff**: Linting and code style
 - **black**: Code formatting
@@ -238,17 +209,10 @@ Pre-commit hooks run automatically before each commit:
 ### Manual Quality Checks
 
 ```bash
-# Linting
-ruff check huehoppy tests
-
-# Formatting
-black huehoppy tests
-
-# Type checking
-mypy huehoppy
-
-# Security scan
-bandit -r huehoppy/
+ruff check huehoppy tests      # Linting
+black huehoppy tests           # Formatting
+mypy huehoppy                  # Type checking
+bandit -r huehoppy/            # Security scan
 ```
 
 ## Project Structure
@@ -323,11 +287,8 @@ huehoppy/
 ### Building Documentation
 
 ```bash
-# Install documentation dependencies
-pip install -e ".[docs]"
-
-# Build documentation
-sphinx-build -b html docs/ docs/_build/html/
+pip install -e ".[docs]"  # Install documentation dependencies
+sphinx-build -b html docs/ docs/_build/html/  # Build documentation
 ```
 
 ### Writing Documentation
@@ -341,25 +302,25 @@ sphinx-build -b html docs/ docs/_build/html/
 
 ### Common Issues
 
-1. **Import Errors**: Ensure you've installed in development mode (`pip install -e .`)
-2. **Test Failures**: Check that all dependencies are installed (`pip install -e ".[test]"`)
-3. **Binary Build Failures**: Ensure PyInstaller is installed and all hidden imports are specified
-4. **Version Detection Issues**: Ensure git tags are properly formatted (`vX.Y.Z`)
+1. **Import Errors**: Install in development mode (`pip install -e .`)
+2. **Test Failures**: Check dependencies (`pip install -e ".[test]"`)
+3. **Binary Build Failures**: Ensure PyInstaller is installed
+4. **Version Detection Issues**: Use proper tag format (`vX.Y.Z`)
 
 ### Getting Help
 
 - Check existing [Issues](https://github.com/terragonlabs/huehoppy/issues)
-- Create a new issue with detailed information
-- Include error messages and system information
+- Create new issue with detailed information
+- Include error messages and system info
 
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
+2. Create feature branch
+3. Make changes
+4. Add tests
 5. Ensure all tests pass
-6. Submit a pull request
+6. Submit pull request
 
 ### Pull Request Guidelines
 
@@ -367,7 +328,7 @@ sphinx-build -b html docs/ docs/_build/html/
 - Tests for new features
 - Documentation updates
 - Follow existing code style
-- Link to relevant issues
+- Link relevant issues
 
 ## Release Process
 
@@ -391,9 +352,9 @@ We follow [Semantic Versioning](https://semver.org/):
 
 ## Performance Considerations
 
-- Use numpy operations where possible
-- Avoid copying large arrays unnecessarily
-- Profile code for bottlenecks
+- Use numpy operations
+- Avoid unnecessary array copying
+- Profile for bottlenecks
 - Consider memory usage for large images
 - Test with realistic image sizes
 
@@ -404,4 +365,4 @@ We follow [Semantic Versioning](https://semver.org/):
 - Follow security best practices
 - Report security issues privately
 
-This development guide should provide everything needed to contribute to huehoppy effectively!
+This guide should provide everything needed to contribute to huehoppy effectively.

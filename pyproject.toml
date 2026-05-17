@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel", "setuptools-scm"]
+requires = ["setuptools>=61.0", "wheel", "setuptools-scm", "numpy>=1.21.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -93,8 +93,7 @@ huehoppy = "huehoppy.cli:main"
 [tool.setuptools]
 packages = ["huehoppy"]
 
-[tool.setuptools.dynamic]
-version = {attr = "huehoppy.__version__"}
+
 
 [tool.setuptools_scm]
 write_to = "huehoppy/_version.py"

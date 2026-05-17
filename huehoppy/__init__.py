@@ -6,7 +6,7 @@ of existing color transfer libraries while offering enhanced modularity, consist
 and sophisticated processing pipelines.
 """
 
-from importlib.metadata import version, PackageNotFoundError
+from importlib.metadata import PackageNotFoundError, version
 
 try:
     __version__ = version("huehoppy")
@@ -23,12 +23,13 @@ __email__ = "contact@terragonlabs.com"
 __license__ = "MIT"
 
 # Public API
-from .core import ColorTransferAlgorithm, HueHoppyManager
 from .cli import main as cli_main
+from .core import ColorTransferAlgorithm, HueHoppyManager, Pipeline
 
 __all__ = [
-    "__version__",
-    "ColorTransferAlgorithm", 
+    "ColorTransferAlgorithm",
     "HueHoppyManager",
+    "Pipeline",
+    "__version__",
     "cli_main",
 ]

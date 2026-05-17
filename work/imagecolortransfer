@@ -1,6 +1,6 @@
-#!/usr/bin/env -S uv run -s
+#!/usr/bin/env -S uv run --python 3.12 -s 
 # /// script
-# dependencies = ["cmake", "colortrans", "colortransferlib", "Cython", "dlib", "facexlib", "fuzzy-c-means", "gdown", "h5py", "imblearn", "jax", "jaxutils", "linear_attention_transformer", "llvmlite", "lpips", "matplotlib", "ml_dtypes", "numba", "numpy", "oct2py", "open3d", "opencv-python", "phasepack", "PilloW", "pyamg", "pyfftw", "pyhull", "pyiqa", "pyntcloud", "pysaliency", "python-color-transfer", "retry", "scikit-image", "scikit-learn", "scipy", "seaborn", "setuptools", "tf_slim", "torch", "torch-optimizer", "torchfile", "torchmetrics", "torchvision", "tqdm", "transformers", "typing-extensions", "vector-quantize-pytorch", "zipfile36"]
+# dependencies = ["cmake", "colortrans", "colortransferlib", "Cython", "dlib", "facexlib", "fuzzy-c-means", "gdown", "h5py", "imblearn", "jax", "jaxutils", "linear_attention_transformer", "llvmlite", "lpips", "matplotlib", "ml_dtypes", "numba", "numpy", "oct2py", "open3d", "opencv-python", "phasepack", "PilloW", "pyamg", "pyfftw", "pyhull", "pyiqa", "pyntcloud", "pysaliency", "python-color-transfer", "retry", "scikit-image", "scikit-learn", "scipy", "seaborn", "setuptools", "tf_slim", "torch", "torch-optimizer", "torchfile", "torchmetrics", "torchvision", "tqdm", "transformers", "typing-extensions", "vector-quantize-pytorch", "zipfile36", "fire", "loguru", "pathos", "rich"]
 # ///
 # this_file: /Users/adam/Developer/vcs/github.twardoch/pub/huehoppy/work/imagecolortransfer
 
