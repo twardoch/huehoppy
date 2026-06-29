@@ -1,3 +1,4 @@
+# this_file: src/huehoppy/cli.py
 """Command-line interface for HueHoppy.
 
 HueHoppy grabs the color palette from a reference image and applies it to a source image.

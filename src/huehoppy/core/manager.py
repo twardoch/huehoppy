@@ -1,3 +1,4 @@
+# this_file: src/huehoppy/core/manager.py
 """Algorithm discovery and loading.
 
 HueHoppyManager scans the `algorithms/` directory and loads available color transfer methods.

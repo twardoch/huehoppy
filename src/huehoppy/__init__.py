@@ -1,3 +1,4 @@
+# this_file: src/huehoppy/__init__.py
 """
 huehoppy: Advanced Color Transfer Tool
 
@@ -11,12 +12,7 @@ from importlib.metadata import PackageNotFoundError, version
 try:
     __version__ = version("huehoppy")
 except PackageNotFoundError:
-    # Package is not installed, try to get version from git tags
-    try:
-        from setuptools_scm import get_version
-        __version__ = get_version(root="..", relative_to=__file__)
-    except Exception:
-        __version__ = "unknown"
+    __version__ = "unknown"
 
 __author__ = "Terragon Labs"
 __email__ = "contact@terragonlabs.com"

@@ -1,3 +1,4 @@
+# this_file: src/huehoppy/core/pipeline.py
 """Chain multiple color transfer algorithms together.
 
 The Pipeline allows you to sequence algorithms, passing the output of one as the input to the next.

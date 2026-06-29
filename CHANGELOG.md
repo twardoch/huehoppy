@@ -2,7 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased] - 2025-06-29
+## [Unreleased] - 2026-06-29
+
+### Added
+
+- Migrated build system from setuptools+setuptools-scm to hatchling+hatch-vcs
+- Adopted `src/` layout (package moved from `huehoppy/` to `src/huehoppy/`)
+- Added `.github/workflows/ci.yml` with uv-based install and ruff/mypy/pytest matrix
+- Added Jekyll docs site (`docs/`, `docs/_config.yml`, `docs/index.md`)
+- Added `this_file` path headers to all source modules
+- Switched ruff lint rules to `[tool.ruff.lint]` table (modern format)
+- Removed black in favour of ruff format; removed sphinx docs optional dependency
+
+## [1.0.2] - 2026-06-25
 
 ### Recent Changes
 

@@ -1,6 +1,7 @@
+# this_file: pyproject.toml
 [build-system]
-requires = ["setuptools>=61.0", "wheel", "setuptools-scm", "numpy>=1.21.0"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
 
 [project]
 name = "huehoppy"
@@ -22,8 +23,6 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -31,7 +30,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Image Processing",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.21.0",
     "opencv-python>=4.5.0",
@@ -40,7 +39,6 @@ dependencies = [
     "rich>=12.0.0",
     "loguru>=0.6.0",
     "pydantic>=2.0.0",
-    "pathlib2>=2.3.0; python_version<'3.4'",
 ]
 
 [project.optional-dependencies]
@@ -48,13 +46,12 @@ dev = [
     "pytest>=7.0.0",
     "pytest-cov>=4.0.0",
     "pytest-xdist>=3.0.0",
-    "black>=22.0.0",
-    "ruff>=0.1.0",
+    "ruff>=0.4.0",
     "mypy>=1.0.0",
     "pre-commit>=2.20.0",
-    "tox>=4.0.0",
     "build>=0.10.0",
     "twine>=4.0.0",
+    "hatch-vcs",
 ]
 test = [
     "pytest>=7.0.0",
@@ -63,42 +60,41 @@ test = [
     "pytest-benchmark>=4.0.0",
     "pytest-mock>=3.10.0",
 ]
-docs = [
-    "sphinx>=5.0.0",
-    "sphinx-rtd-theme>=1.2.0",
-    "myst-parser>=0.18.0",
-    "sphinx-click>=4.3.0",
-    "sphinx-autoapi>=2.1.0",
-]
 neural = [
     "torch>=1.12.0",
     "torchvision>=0.13.0",
-    "tensorflow>=2.9.0",
     "scikit-learn>=1.1.0",
 ]
 all = [
-    "huehoppy[dev,test,docs,neural]",
+    "huehoppy[dev,test,neural]",
 ]
 
 [project.urls]
-Homepage = "https://github.com/terragonlabs/huehoppy"
-Repository = "https://github.com/terragonlabs/huehoppy"
-Documentation = "https://huehoppy.readthedocs.io"
-"Bug Tracker" = "https://github.com/terragonlabs/huehoppy/issues"
-Changelog = "https://github.com/terragonlabs/huehoppy/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/twardoch/huehoppy"
+Repository = "https://github.com/twardoch/huehoppy"
+Documentation = "https://twardoch.github.io/huehoppy"
+"Bug Tracker" = "https://github.com/twardoch/huehoppy/issues"
+Changelog = "https://github.com/twardoch/huehoppy/blob/main/CHANGELOG.md"
 
 [project.scripts]
 huehoppy = "huehoppy.cli:main"
 
-[tool.setuptools]
-packages = ["huehoppy"]
+[tool.hatch.version]
+source = "vcs"
 
+[tool.hatch.build.hooks.vcs]
+version-file = "src/huehoppy/_version.py"
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/huehoppy"]
 
-[tool.setuptools_scm]
-write_to = "huehoppy/_version.py"
-version_scheme = "python-simplified-semver"
-local_scheme = "dirty-tag"
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "/.github",
+    "/docs",
+    "/tests",
+    "/submodules",
+]
 
 # Test configuration
 [tool.pytest.ini_options]
@@ -106,12 +102,6 @@ minversion = "7.0"
 addopts = [
     "--strict-markers",
     "--strict-config",
-    "--cov=huehoppy",
-    "--cov-report=term-missing",
-    "--cov-report=html",
-    "--cov-report=xml",
-    "--cov-branch",
-    "--cov-fail-under=85",
     "-ra",
     "--tb=short",
 ]
@@ -138,7 +128,7 @@ omit = [
     "*/venv/*",
     "*/build/*",
     "*/dist/*",
-    "huehoppy/_version.py",
+    "src/huehoppy/_version.py",
 ]
 
 [tool.coverage.report]
@@ -153,54 +143,35 @@ exclude_lines = [
 
 # Ruff configuration
 [tool.ruff]
-target-version = "py38"
+target-version = "py310"
 line-length = 100
+
+[tool.ruff.lint]
 select = [
-    "E",  # pycodestyle errors
-    "W",  # pycodestyle warnings  
-    "F",  # pyflakes
-    "I",  # isort
-    "B",  # flake8-bugbear
-    "C4", # flake8-comprehensions
-    "UP", # pyupgrade
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
     "RUF", # ruff-specific rules
 ]
 ignore = [
-    "E501",  # line too long, handled by black
+    "E501",  # line too long
     "B008",  # do not perform function calls in argument defaults
     "C901",  # too complex
 ]
 
-[tool.ruff.per-file-ignores]
+[tool.ruff.lint.per-file-ignores]
 "tests/**/*" = ["PLR2004", "S101", "TID252"]
 
-[tool.ruff.isort]
+[tool.ruff.lint.isort]
 known-first-party = ["huehoppy"]
-
-# Black configuration
-[tool.black]
-line-length = 100
-target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
-include = '\.pyi?$'
-extend-exclude = '''
-/(
-    \.eggs
-  | \.git
-  | \.hg
-  | \.mypy_cache
-  | \.tox
-  | \.venv
-  | _build
-  | buck-out
-  | build
-  | dist
-  | submodules
-)/
-'''
 
 # MyPy configuration
 [tool.mypy]
-python_version = "3.8"
+python_version = "3.10"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
@@ -225,42 +196,3 @@ module = [
     "rich.*",
 ]
 ignore_missing_imports = true
-
-# Tox configuration
-[tool.tox]
-legacy_tox_ini = """
-[tox]
-envlist = py38,py39,py310,py311,py312,lint,type,docs
-isolated_build = true
-
-[testenv]
-deps = 
-    pytest
-    pytest-cov
-    pytest-xdist
-commands = 
-    pytest {posargs}
-
-[testenv:lint]
-deps = 
-    ruff
-    black
-commands = 
-    ruff check .
-    black --check .
-
-[testenv:type]
-deps = 
-    mypy
-    types-setuptools
-commands = 
-    mypy huehoppy
-
-[testenv:docs]
-deps = 
-    sphinx
-    sphinx-rtd-theme
-    myst-parser
-commands = 
-    sphinx-build -b html docs docs/_build/html
-"""

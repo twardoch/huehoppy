@@ -1,3 +1,4 @@
+# this_file: src/huehoppy/core/base.py
 """Base classes and interfaces for HueHoppy algorithms.
 
 Every color transfer algorithm must inherit from `ColorTransferAlgorithm`.
