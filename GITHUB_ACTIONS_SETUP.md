@@ -18,18 +18,21 @@ git push origin <your-branch-name>
 If you prefer doing things the old-fashioned way:
 
 1. **Create the workflows directory**:
+
    ```bash
    mkdir -p .github/workflows
    ```
 
-2. **Copy the workflow files**:
+1. **Copy the workflow files**:
+
    ```bash
    cp github-workflows/ci.yml .github/workflows/ci.yml
    cp github-workflows/release.yml .github/workflows/release.yml
    cp github-workflows/nightly.yml .github/workflows/nightly.yml
    ```
 
-3. **Commit and push**:
+1. **Commit and push**:
+
    ```bash
    git add .github/workflows/
    git commit -m "Add GitHub Actions workflows"
@@ -39,9 +42,11 @@ If you prefer doing things the old-fashioned way:
 ## Workflow Overview
 
 ### 1. CI Workflow (`ci.yml`)
+
 **Triggers**: Push or pull request to `main` or `develop`
 
 **Features**:
+
 - Tests on Python 3.8-3.12
 - Runs on Linux, Windows, macOS
 - Code quality checks (ruff, black, mypy)
@@ -51,9 +56,11 @@ If you prefer doing things the old-fashioned way:
 - Documentation building
 
 ### 2. Release Workflow (`release.yml`)
+
 **Triggers**: Git tags matching `v*`
 
 **Features**:
+
 - Full testing across platforms
 - Version detection from git tags
 - Python package building (wheel + source)
@@ -64,9 +71,11 @@ If you prefer doing things the old-fashioned way:
 - Post-release cleanup
 
 ### 3. Nightly Workflow (`nightly.yml`)
+
 **Triggers**: Daily at 2 AM UTC + manual dispatch
 
 **Features**:
+
 - Extended test suite
 - Performance benchmarks
 - Memory usage checks
@@ -81,24 +90,29 @@ If you prefer doing things the old-fashioned way:
 Add these in `Settings > Secrets and variables > Actions`:
 
 1. **PYPI_API_TOKEN** (Required for releases)
+
    - Create at https://pypi.org/manage/account/token/
    - Scope: Entire account or specific project
 
-2. **CODECOV_TOKEN** (Optional)
+1. **CODECOV_TOKEN** (Optional)
+
    - For better coverage reports
    - Get from https://codecov.io/
 
 ### Repository Settings
 
 1. **Enable GitHub Actions**:
+
    - Go to `Settings > Actions > General`
    - Select "Allow all actions and reusable workflows"
 
-2. **Configure Environments** (Optional):
+1. **Configure Environments** (Optional):
+
    - Go to `Settings > Environments`
    - Create `release` environment with protection rules
 
-3. **Branch Protection** (Recommended):
+1. **Branch Protection** (Recommended):
+
    - Go to `Settings > Branches`
    - Add rule for `main`
    - Enable "Require status checks to pass before merging"
@@ -128,6 +142,7 @@ git push origin v1.0.0
 ### Version Detection
 
 The system figures out versions automatically:
+
 - **Tagged commits**: Clean version (e.g., `1.0.0`)
 - **Between releases**: Development version (e.g., `1.0.1.dev3+g1234567`)
 - **Dirty working tree**: Adds `.dirty` suffix
@@ -135,6 +150,7 @@ The system figures out versions automatically:
 ## Binary Releases
 
 Release workflow builds binaries for:
+
 - **Linux**: `huehoppy-linux-x86_64`
 - **Windows**: `huehoppy-windows-x86_64.exe`
 - **macOS**: `huehoppy-macos-x86_64`
@@ -158,10 +174,10 @@ Release workflow builds binaries for:
 ### Test Categories
 
 1. **Unit Tests**: Component-level testing
-2. **Integration Tests**: End-to-end workflows
-3. **CLI Tests**: Command-line interface
-4. **Security Tests**: Vulnerability scanning
-5. **Performance Tests**: Benchmarks and profiling
+1. **Integration Tests**: End-to-end workflows
+1. **CLI Tests**: Command-line interface
+1. **Security Tests**: Vulnerability scanning
+1. **Performance Tests**: Benchmarks and profiling
 
 ### Coverage Requirements
 
@@ -174,16 +190,19 @@ Release workflow builds binaries for:
 ### Common Issues
 
 1. **Workflow permission errors**:
+
    - Check repository settings
    - Verify secrets are configured
    - Review branch protection rules
 
-2. **PyPI upload failures**:
+1. **PyPI upload failures**:
+
    - Confirm PYPI_API_TOKEN is correct
    - Check package name availability
    - Validate version format
 
-3. **Binary build failures**:
+1. **Binary build failures**:
+
    - Review PyInstaller config
    - Verify dependencies are included
    - Check platform-specific problems
@@ -191,22 +210,25 @@ Release workflow builds binaries for:
 ### Debugging
 
 1. **Check workflow logs**:
+
    - Go to `Actions` tab
    - Click failed workflow
    - Review step output
 
-2. **Test locally**:
+1. **Test locally**:
+
    ```bash
    ./scripts/test.sh
    ./scripts/build.sh
    ./scripts/build-binaries.sh
    ```
 
-3. **Validate workflows**:
+1. **Validate workflows**:
+
    ```bash
    # Install act for local testing
    curl https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
-   
+
    # Run workflows locally
    act -j test
    ```
@@ -214,16 +236,19 @@ Release workflow builds binaries for:
 ## Security Considerations
 
 1. **Secrets Management**:
+
    - Use repository secrets
    - Never commit tokens or keys
    - Environment-specific secrets when possible
 
-2. **Dependency Scanning**:
+1. **Dependency Scanning**:
+
    - bandit for code security
    - safety for dependency vulnerabilities
    - Regular dependency updates
 
-3. **Code Signing** (Future):
+1. **Code Signing** (Future):
+
    - Binary signing
    - Certificate management
    - Trust verification
@@ -233,16 +258,19 @@ Release workflow builds binaries for:
 ### Regular Tasks
 
 1. **Update dependencies**:
+
    - Monitor security advisories
    - Update action versions
    - Test compatibility
 
-2. **Monitor workflows**:
+1. **Monitor workflows**:
+
    - Track failure rates
    - Optimize build times
    - Update test matrix
 
-3. **Review releases**:
+1. **Review releases**:
+
    - Verify binary functionality
    - Check release notes
    - Monitor downloads
@@ -250,17 +278,19 @@ Release workflow builds binaries for:
 ### Workflow Updates
 
 When changing workflows:
+
 1. Test in feature branch
-2. Use `workflow_dispatch` for manual testing
-3. Update documentation
-4. Notify team members
+1. Use `workflow_dispatch` for manual testing
+1. Update documentation
+1. Notify team members
 
 ## Support
 
 For GitHub Actions issues:
+
 1. Check workflow logs
-2. Review this documentation
-3. Create issue with details
-4. Include relevant log excerpts
+1. Review this documentation
+1. Create issue with details
+1. Include relevant log excerpts
 
 Workflows handle most failures gracefully. They provide comprehensive testing and automated releases while keeping things secure and reliable.

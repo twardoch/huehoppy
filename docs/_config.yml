@@ -4,14 +4,11 @@ description: Advanced Color Transfer Tool — transfer the color palette from on
 theme: minima
 url: "https://twardoch.github.io"
 baseurl: "/huehoppy"
-
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
-
 author:
   name: Terragon Labs
   email: contact@terragonlabs.com
-
 github:
   repository_url: "https://github.com/twardoch/huehoppy"

@@ -35,23 +35,22 @@ class Pipeline:
         self.steps: List[PipelineStep] = []
         self._results: List[np.ndarray] = []
 
-    def add_step(self, algorithm_name: str, parameters: Optional[Dict[str, Any]] = None) -> 'Pipeline':
+    def add_step(
+        self, algorithm_name: str, parameters: Optional[Dict[str, Any]] = None
+    ) -> "Pipeline":
         """Add a step to the pipeline."""
         step = PipelineStep(algorithm_name, parameters)
         self.steps.append(step)
         return self
 
-    def clear(self) -> 'Pipeline':
+    def clear(self) -> "Pipeline":
         """Clear all steps from the pipeline."""
         self.steps.clear()
         self._results.clear()
         return self
 
     def execute(
-        self,
-        source: np.ndarray,
-        reference: np.ndarray,
-        save_intermediate: bool = False
+        self, source: np.ndarray, reference: np.ndarray, save_intermediate: bool = False
     ) -> np.ndarray:
         """
         Execute the pipeline.
@@ -73,21 +72,17 @@ class Pipeline:
             self._results = [current_image.copy()]
 
         for i, step in enumerate(self.steps):
-            logger.info(f"Executing step {i+1}/{len(self.steps)}: {step.algorithm_name}")
+            logger.info(f"Executing step {i + 1}/{len(self.steps)}: {step.algorithm_name}")
 
             try:
                 algorithm = self.manager.get_algorithm(step.algorithm_name)
-                current_image = algorithm.transfer(
-                    current_image,
-                    reference,
-                    **step.parameters
-                )
+                current_image = algorithm.transfer(current_image, reference, **step.parameters)
 
                 if save_intermediate:
                     self._results.append(current_image.copy())
 
             except Exception as e:
-                raise AlgorithmError(f"Step {i+1} failed: {e}")
+                raise AlgorithmError(f"Step {i + 1} failed: {e}")
 
         return current_image
 

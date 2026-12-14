@@ -7,25 +7,28 @@ HueHoppy is a color transfer library that aims to unify and improve upon existin
 ## Current State Analysis
 
 ### Strengths
+
 1. **Rich Algorithm Collection**: The ColorTransferLib provides 18+ different color transfer algorithms
-2. **Multiple Data Type Support**: Handles images, videos, point clouds, meshes, and volumetric videos
-3. **Evaluation Metrics**: Includes comprehensive evaluation tools (PSNR, SSIM, LPIPS, etc.)
-4. **Working Implementations**: All three libraries have functional color transfer implementations
+1. **Multiple Data Type Support**: Handles images, videos, point clouds, meshes, and volumetric videos
+1. **Evaluation Metrics**: Includes comprehensive evaluation tools (PSNR, SSIM, LPIPS, etc.)
+1. **Working Implementations**: All three libraries have functional color transfer implementations
 
 ### Weaknesses
+
 1. **Brittle Dependency Management**: ColorTransferLib fails completely if any single dependency is missing
-2. **Poor Error Handling**: Missing graceful degradation when algorithms fail
-3. **Inconsistent APIs**: Each library has different interfaces and conventions
-4. **Monolithic Structure**: Difficult to use individual algorithms without loading everything
-5. **Limited Pipeline Support**: No easy way to chain multiple algorithms
-6. **Mixed Code Quality**: Varying code standards across different algorithms
-7. **Heavy Dependencies**: Some algorithms require heavyweight ML frameworks for simple tasks
+1. **Poor Error Handling**: Missing graceful degradation when algorithms fail
+1. **Inconsistent APIs**: Each library has different interfaces and conventions
+1. **Monolithic Structure**: Difficult to use individual algorithms without loading everything
+1. **Limited Pipeline Support**: No easy way to chain multiple algorithms
+1. **Mixed Code Quality**: Varying code standards across different algorithms
+1. **Heavy Dependencies**: Some algorithms require heavyweight ML frameworks for simple tasks
 
 ## Proposed Architecture
 
 ### 1. Core Framework Design
 
 #### 1.1 Plugin-Based Algorithm System
+
 Create a plugin architecture where each algorithm is self-contained:
 
 ```
@@ -58,6 +61,7 @@ huehoppy/
 ```
 
 #### 1.2 Algorithm Base Class
+
 ```python
 class ColorTransferAlgorithm(ABC):
     """Base class for all color transfer algorithms."""
@@ -89,6 +93,7 @@ class ColorTransferAlgorithm(ABC):
 ```
 
 #### 1.3 Dynamic Algorithm Loading
+
 ```python
 class AlgorithmRegistry:
     """Registry for discovering and loading algorithms."""
@@ -115,66 +120,82 @@ class AlgorithmRegistry:
 ### 2. Implementation Strategy
 
 #### Phase 1: Core Infrastructure (Week 1-2)
+
 1. **Set up project structure**
+
    - Create core module with base classes
    - Implement algorithm registry
    - Create plugin loading system
    - Set up testing framework
 
-2. **Create I/O abstraction layer**
+1. **Create I/O abstraction layer**
+
    - Unified interface for different data types
    - Lazy loading for heavy dependencies
    - Format conversion utilities
 
-3. **Implement pipeline system**
+1. **Implement pipeline system**
+
    - Algorithm chaining
    - Intermediate result caching
    - Progress tracking
 
 #### Phase 2: Algorithm Migration (Week 3-5)
+
 1. **Migrate simple algorithms first**
+
    - Reinhard 2001 (PDF)
    - MKL-based methods
    - Statistical methods (FUZ, CCS)
 
-2. **Wrap complex algorithms**
+1. **Wrap complex algorithms**
+
    - Create adapters for neural network based methods
    - Implement lazy loading for ML frameworks
    - Add fallback options
 
-3. **Standardize interfaces**
+1. **Standardize interfaces**
+
    - Consistent parameter naming
    - Unified error handling
    - Common preprocessing/postprocessing
 
 #### Phase 3: Enhanced Features (Week 6-7)
+
 1. **Advanced Pipeline Features**
+
    - Parallel processing
    - GPU acceleration where available
    - Memory-efficient processing for large files
 
-2. **Configuration System**
+1. **Configuration System**
+
    - YAML/JSON config files
    - CLI with rich help
    - Interactive mode
 
-3. **Visualization and Debugging**
+1. **Visualization and Debugging**
+
    - Progress bars and status updates
    - Intermediate result visualization
    - Performance profiling
 
 #### Phase 4: Quality and Documentation (Week 8)
+
 1. **Testing**
+
    - Unit tests for each algorithm
    - Integration tests for pipelines
    - Performance benchmarks
 
-2. **Documentation**
+1. **Documentation**
+
    - API documentation
    - Algorithm comparison guide
    - Tutorial notebooks
 
-3. **Examples and Demos**
+1. **Examples and Demos**
+
    - Command-line examples
    - Python API examples
    - Jupyter notebooks
@@ -182,24 +203,28 @@ class AlgorithmRegistry:
 ### 3. Technical Improvements
 
 #### 3.1 Dependency Management
+
 - Use `extras_require` in setup.py for optional dependencies
 - Implement graceful degradation when dependencies missing
 - Clear error messages indicating which deps to install
 - Consider using conda-forge for complex dependencies
 
 #### 3.2 Performance Optimization
+
 - Implement caching for repeated operations
 - Use numpy operations where possible instead of loops
 - Add multiprocessing support for batch operations
 - Profile and optimize hot paths
 
 #### 3.3 Error Handling
+
 - Custom exception hierarchy
 - Informative error messages
 - Graceful fallbacks
 - Comprehensive logging
 
 #### 3.4 API Design
+
 - Consistent parameter names across algorithms
 - Support both numpy arrays and file paths
 - Chainable operations
@@ -208,7 +233,9 @@ class AlgorithmRegistry:
 ### 4. Migration Path
 
 #### 4.1 Compatibility Layer
+
 Create adapters for existing code to work with new system:
+
 ```python
 # Legacy compatibility
 from huehoppy.legacy import ColorTransferLib
@@ -220,14 +247,16 @@ result = transfer('glo', source, target, **options)
 ```
 
 #### 4.2 Gradual Migration
+
 1. Start with new algorithms using new structure
-2. Wrap existing algorithms with adapters
-3. Gradually refactor wrapped algorithms
-4. Deprecate old APIs with clear migration guides
+1. Wrap existing algorithms with adapters
+1. Gradually refactor wrapped algorithms
+1. Deprecate old APIs with clear migration guides
 
 ### 5. Quality Assurance
 
 #### 5.1 Testing Strategy
+
 - Unit tests for each component
 - Integration tests for pipelines
 - Visual regression tests for algorithms
@@ -235,6 +264,7 @@ result = transfer('glo', source, target, **options)
 - Cross-platform testing
 
 #### 5.2 Continuous Integration
+
 - GitHub Actions for testing
 - Automated dependency checking
 - Code quality checks (black, flake8, mypy)
@@ -244,6 +274,7 @@ result = transfer('glo', source, target, **options)
 ### 6. Community and Ecosystem
 
 #### 6.1 Documentation
+
 - Comprehensive API docs
 - Algorithm description with papers
 - Performance comparisons
@@ -251,6 +282,7 @@ result = transfer('glo', source, target, **options)
 - Contribution guidelines
 
 #### 6.2 Examples and Tutorials
+
 - Quick start guide
 - Algorithm selection guide
 - Advanced pipeline examples
@@ -258,6 +290,7 @@ result = transfer('glo', source, target, **options)
 - Performance tuning guide
 
 #### 6.3 Community Features
+
 - Plugin template for new algorithms
 - Benchmarking framework
 - Result gallery
@@ -266,18 +299,18 @@ result = transfer('glo', source, target, **options)
 ## Success Metrics
 
 1. **Reliability**: >95% algorithm availability even with missing deps
-2. **Performance**: <10% overhead vs direct algorithm calls
-3. **Usability**: <5 lines of code for basic transfer
-4. **Extensibility**: New algorithm addition in <1 hour
-5. **Quality**: >90% test coverage, <5 bugs per release
+1. **Performance**: \<10% overhead vs direct algorithm calls
+1. **Usability**: \<5 lines of code for basic transfer
+1. **Extensibility**: New algorithm addition in \<1 hour
+1. **Quality**: >90% test coverage, \<5 bugs per release
 
 ## Risk Mitigation
 
 1. **Dependency Hell**: Use dependency isolation, provide Docker images
-2. **Performance Regression**: Continuous benchmarking, optimization guides
-3. **API Compatibility**: Semantic versioning, deprecation warnings
-4. **Maintenance Burden**: Automated testing, clear contribution guides
-5. **Feature Creep**: Focus on core functionality, plugin system for extras
+1. **Performance Regression**: Continuous benchmarking, optimization guides
+1. **API Compatibility**: Semantic versioning, deprecation warnings
+1. **Maintenance Burden**: Automated testing, clear contribution guides
+1. **Feature Creep**: Focus on core functionality, plugin system for extras
 
 ## Timeline Summary
 

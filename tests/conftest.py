@@ -12,12 +12,12 @@ def sample_image():
     # Create a simple 100x100 RGB image with gradient
     height, width = 100, 100
     image = np.zeros((height, width, 3), dtype=np.uint8)
-    
+
     # Create a gradient pattern
     for i in range(height):
         for j in range(width):
             image[i, j] = [i * 255 // height, j * 255 // width, 128]
-    
+
     return image
 
 
@@ -27,12 +27,12 @@ def sample_reference():
     # Create a different 100x100 RGB image
     height, width = 100, 100
     image = np.zeros((height, width, 3), dtype=np.uint8)
-    
+
     # Create a different pattern
     for i in range(height):
         for j in range(width):
             image[i, j] = [128, (i + j) * 255 // (height + width), 200]
-    
+
     return image
 
 

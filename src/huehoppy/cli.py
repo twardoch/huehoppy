@@ -24,14 +24,18 @@ def setup_logging(verbose: bool = False) -> None:
     """Setup logging configuration."""
     logger.remove()
     level = "DEBUG" if verbose else "INFO"
-    logger.add(sys.stderr, level=level, format="<green>{time:HH:mm:ss}</green> | <level>{level}</level> | {message}")
+    logger.add(
+        sys.stderr,
+        level=level,
+        format="<green>{time:HH:mm:ss}</green> | <level>{level}</level> | {message}",
+    )
 
 
 def load_image(path: Path) -> np.ndarray:
     """Load an image file from disk into a numpy array.
 
-Returns the BGR image data. Throws a clear error if the file is missing or corrupt.
-"""
+    Returns the BGR image data. Throws a clear error if the file is missing or corrupt.
+    """
     if not path.exists():
         raise click.ClickException(f"Image file not found: {path}")
 
@@ -45,8 +49,8 @@ Returns the BGR image data. Throws a clear error if the file is missing or corru
 def save_image(image: np.ndarray, path: Path) -> None:
     """Save image data to disk.
 
-Creates parent directories if they don't exist.
-"""
+    Creates parent directories if they don't exist.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     success = cv2.imwrite(str(path), image)
     if not success:
@@ -84,12 +88,7 @@ def list_algorithms(ctx: click.Context) -> None:
     for name in algorithms:
         metadata = manager.get_algorithm_metadata(name)
         if metadata:
-            table.add_row(
-                name,
-                metadata.description,
-                metadata.author,
-                metadata.version
-            )
+            table.add_row(name, metadata.description, metadata.author, metadata.version)
         else:
             table.add_row(name, "No metadata available", "Unknown", "Unknown")
 
@@ -113,9 +112,9 @@ def transfer(
 ) -> None:
     """Perform color transfer between two images.
 
-Extracts the color palette from REFERENCE and applies it to SOURCE.
-Saves the result to OUTPUT.
-"""
+    Extracts the color palette from REFERENCE and applies it to SOURCE.
+    Saves the result to OUTPUT.
+    """
     ctx.obj["verbose"]
 
     try:
@@ -131,7 +130,9 @@ Saves the result to OUTPUT.
 
         if algorithm not in manager.get_available_algorithms():
             available = ", ".join(manager.get_available_algorithms())
-            raise click.ClickException(f"Algorithm '{algorithm}' not available. Available: {available}")
+            raise click.ClickException(
+                f"Algorithm '{algorithm}' not available. Available: {available}"
+            )
 
         console.print(f"Applying {algorithm} algorithm...")
         result = manager.transfer(algorithm, source_img, reference_img)

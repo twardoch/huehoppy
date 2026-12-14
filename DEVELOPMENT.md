@@ -5,27 +5,32 @@ This document explains how to set up the development environment, run tests, cre
 ## Quick Start
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/terragonlabs/huehoppy.git
    cd huehoppy
    ```
 
-2. **Set up development environment**
+1. **Set up development environment**
+
    ```bash
    ./scripts/dev-setup.sh
    ```
 
-3. **Activate virtual environment**
+1. **Activate virtual environment**
+
    ```bash
    source venv/bin/activate
    ```
 
-4. **Run tests**
+1. **Run tests**
+
    ```bash
    ./scripts/test.sh
    ```
 
-5. **Set up GitHub Actions** (optional)
+1. **Set up GitHub Actions** (optional)
+
    ```bash
    ./scripts/setup-github-actions.sh
    ```
@@ -57,8 +62,8 @@ This project uses `setuptools-scm` for automatic version management based on git
 ### How It Works
 
 1. **Version Detection**: Version determined from git tags
-2. **Development Versions**: Include commit hash between releases
-3. **Release Versions**: Clean versions from tags (e.g., `1.0.0`)
+1. **Development Versions**: Include commit hash between releases
+1. **Release Versions**: Clean versions from tags (e.g., `1.0.0`)
 
 ### Version Examples
 
@@ -75,12 +80,13 @@ Use the release script:
 ```
 
 This will:
+
 1. Run all tests
-2. Build the package
-3. Create a git tag
-4. Push to remote
-5. Upload to PyPI (if configured)
-6. Create GitHub release
+1. Build the package
+1. Create a git tag
+1. Push to remote
+1. Upload to PyPI (if configured)
+1. Create GitHub release
 
 ### Manual Release Process
 
@@ -115,9 +121,9 @@ pytest tests/test_integration.py -v  # Run integration tests only
 ### Writing Tests
 
 1. **Test Structure**: Follow existing patterns in `tests/`
-2. **Fixtures**: Use fixtures from `conftest.py`
-3. **Naming**: Descriptive names explaining what's tested
-4. **Coverage**: Aim for >85% test coverage
+1. **Fixtures**: Use fixtures from `conftest.py`
+1. **Naming**: Descriptive names explaining what's tested
+1. **Coverage**: Aim for >85% test coverage
 
 ## Building
 
@@ -128,6 +134,7 @@ pytest tests/test_integration.py -v  # Run integration tests only
 ```
 
 Creates:
+
 - Source distribution (`.tar.gz`)
 - Wheel distribution (`.whl`)
 
@@ -169,18 +176,21 @@ See [GITHUB_ACTIONS_SETUP.md](GITHUB_ACTIONS_SETUP.md) for detailed instructions
 Three main workflows:
 
 1. **CI Workflow** (`.github/workflows/ci.yml`)
+
    - Runs on push/PR to main/develop
    - Tests multiple Python versions and platforms
    - Linting, type checking, security scans
    - Documentation building
 
-2. **Release Workflow** (`.github/workflows/release.yml`)
+1. **Release Workflow** (`.github/workflows/release.yml`)
+
    - Triggered by git tags
    - Builds packages and binaries
    - Uploads to PyPI
    - Creates GitHub releases
 
-3. **Nightly Workflow** (`.github/workflows/nightly.yml`)
+1. **Nightly Workflow** (`.github/workflows/nightly.yml`)
+
    - Runs comprehensive tests daily
    - Dependency auditing
    - Performance benchmarking
@@ -242,15 +252,17 @@ huehoppy/
 ## Adding New Algorithms
 
 1. **Create algorithm directory**:
+
    ```bash
    mkdir huehoppy/algorithms/my_algorithm
    ```
 
-2. **Implement algorithm**:
+1. **Implement algorithm**:
+
    ```python
    # huehoppy/algorithms/my_algorithm/algorithm.py
    from huehoppy.core.base import ColorTransferAlgorithm, AlgorithmMetadata
-   
+
    class Algorithm(ColorTransferAlgorithm):
        @classmethod
        def get_metadata(cls):
@@ -266,15 +278,17 @@ huehoppy/
            return result
    ```
 
-3. **Create `__init__.py`**:
+1. **Create `__init__.py`**:
+
    ```python
    # huehoppy/algorithms/my_algorithm/__init__.py
    from .algorithm import Algorithm
-   
+
    __all__ = ["Algorithm"]
    ```
 
-4. **Add tests**:
+1. **Add tests**:
+
    ```python
    # tests/test_my_algorithm.py
    def test_my_algorithm():
@@ -303,9 +317,9 @@ sphinx-build -b html docs/ docs/_build/html/  # Build documentation
 ### Common Issues
 
 1. **Import Errors**: Install in development mode (`pip install -e .`)
-2. **Test Failures**: Check dependencies (`pip install -e ".[test]"`)
-3. **Binary Build Failures**: Ensure PyInstaller is installed
-4. **Version Detection Issues**: Use proper tag format (`vX.Y.Z`)
+1. **Test Failures**: Check dependencies (`pip install -e ".[test]"`)
+1. **Binary Build Failures**: Ensure PyInstaller is installed
+1. **Version Detection Issues**: Use proper tag format (`vX.Y.Z`)
 
 ### Getting Help
 
@@ -316,11 +330,11 @@ sphinx-build -b html docs/ docs/_build/html/  # Build documentation
 ## Contributing
 
 1. Fork the repository
-2. Create feature branch
-3. Make changes
-4. Add tests
-5. Ensure all tests pass
-6. Submit pull request
+1. Create feature branch
+1. Make changes
+1. Add tests
+1. Ensure all tests pass
+1. Submit pull request
 
 ### Pull Request Guidelines
 

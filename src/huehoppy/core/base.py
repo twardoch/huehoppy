@@ -41,12 +41,7 @@ class ColorTransferAlgorithm(ABC):
         pass
 
     @abstractmethod
-    def transfer(
-        self,
-        source: np.ndarray,
-        reference: np.ndarray,
-        **kwargs: Any
-    ) -> np.ndarray:
+    def transfer(self, source: np.ndarray, reference: np.ndarray, **kwargs: Any) -> np.ndarray:
         """
         Perform color transfer from reference to source image.
 
@@ -89,14 +84,17 @@ class ColorTransferAlgorithm(ABC):
 
 class HueHoppyError(Exception):
     """Base exception for huehoppy errors."""
+
     pass
 
 
 class AlgorithmError(HueHoppyError):
     """Exception raised when an algorithm fails."""
+
     pass
 
 
 class DependencyError(HueHoppyError):
     """Exception raised when required dependencies are missing."""
+
     pass

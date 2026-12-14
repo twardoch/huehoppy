@@ -19,13 +19,16 @@ All notable changes to this project will be documented in this file.
 ### Recent Changes
 
 #### 2025-06-26
+
 - **Updated submodules**: Updated ColorTransferLib and colortrans to their latest versions
 
-#### 2025-06-25  
+#### 2025-06-25
+
 - **Work improvements**: Enhanced imagecolortransfer script with better installation handling
 - **pylutek.py updates**: Improved path handling and validation in pylutek.py script
 
 #### 2025-01-25
+
 - **New pylutek.py script**: Added comprehensive video and LUT processing script with:
   - Configuration management using Pydantic models
   - Video processing capabilities with color matching
@@ -34,8 +37,9 @@ All notable changes to this project will be documented in this file.
   - Support for multiple source-target image pairs
 
 #### 2025-01-19
+
 - **README update**: Clarified project vision and future architecture plans for huehoppy
-- **Defined project goals**: 
+- **Defined project goals**:
   - Independent algorithm loading with graceful failure handling
   - Clean, consistent API across all algorithms
   - Pipeline system for chaining algorithms

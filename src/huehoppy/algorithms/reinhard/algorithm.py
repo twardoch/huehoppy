@@ -29,9 +29,9 @@ class Algorithm(ColorTransferAlgorithm):
                 "preserve_luminance": {
                     "type": "bool",
                     "default": False,
-                    "description": "Whether to preserve luminance channel"
+                    "description": "Whether to preserve luminance channel",
                 }
-            }
+            },
         )
 
     @classmethod
@@ -43,7 +43,7 @@ class Algorithm(ColorTransferAlgorithm):
         source: np.ndarray,
         reference: np.ndarray,
         preserve_luminance: bool = False,
-        **kwargs: Any
+        **kwargs: Any,
     ) -> np.ndarray:
         """
         Perform color transfer using the Reinhard et al. method.
@@ -82,19 +82,15 @@ class Algorithm(ColorTransferAlgorithm):
         if preserve_luminance:
             # Only transfer a and b channels
             for i in range(1, 3):
-                result_lab[:, :, i] = (
-                    (source_lab[:, :, i] - source_mean[i]) *
-                    (reference_std[i] / source_std[i]) +
-                    reference_mean[i]
-                )
+                result_lab[:, :, i] = (source_lab[:, :, i] - source_mean[i]) * (
+                    reference_std[i] / source_std[i]
+                ) + reference_mean[i]
         else:
             # Transfer all channels
             for i in range(3):
-                result_lab[:, :, i] = (
-                    (source_lab[:, :, i] - source_mean[i]) *
-                    (reference_std[i] / source_std[i]) +
-                    reference_mean[i]
-                )
+                result_lab[:, :, i] = (source_lab[:, :, i] - source_mean[i]) * (
+                    reference_std[i] / source_std[i]
+                ) + reference_mean[i]
 
         # Clip values to valid range
         result_lab = np.clip(result_lab, 0, 255)

@@ -62,11 +62,7 @@ class ProcessingConfig(BaseModel):
     @field_validator("lut_path", mode="before")
     @classmethod
     def set_default_lut(cls, v: PathLike | None, info) -> Path | None:
-        if (
-            not v
-            and "source_target_pairs" in info.data
-            and info.data["source_target_pairs"]
-        ):
+        if not v and "source_target_pairs" in info.data and info.data["source_target_pairs"]:
             # Use first source-target pair for naming
             first_source, first_target = info.data["source_target_pairs"][0]
             source_stem = Path(first_source).stem
@@ -139,9 +135,9 @@ def create_multi_lut(config: ProcessingConfig, verbose: bool = False) -> Path:
                         ) + target_mean
                         matched_lab = np.clip(matched_lab, 0, 255)
 
-                        matched_bgr = cv2.cvtColor(
-                            np.uint8([[matched_lab]]), cv2.COLOR_LAB2BGR
-                        )[0, 0]
+                        matched_bgr = cv2.cvtColor(np.uint8([[matched_lab]]), cv2.COLOR_LAB2BGR)[
+                            0, 0
+                        ]
                         final_grid[b, g, r] = matched_bgr[::-1] / 255.0
         else:
             # Multiple pairs - use weighted averaging
@@ -169,13 +165,10 @@ def create_multi_lut(config: ProcessingConfig, verbose: bool = False) -> Path:
                         for r in range(size):
                             rgb = np.array([r, g, b]) * (255.0 / (size - 1))
                             bgr = rgb[::-1]
-                            lab = cv2.cvtColor(np.uint8([[bgr]]), cv2.COLOR_BGR2LAB)[
-                                0, 0
-                            ]
+                            lab = cv2.cvtColor(np.uint8([[bgr]]), cv2.COLOR_BGR2LAB)[0, 0]
 
                             similarity = np.exp(
-                                -np.sum((lab - source_mean) ** 2)
-                                / (4 * np.sum(source_std**2))
+                                -np.sum((lab - source_mean) ** 2) / (4 * np.sum(source_std**2))
                             )
 
                             matched_lab = (

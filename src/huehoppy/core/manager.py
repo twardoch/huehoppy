@@ -18,9 +18,9 @@ from .base import AlgorithmError, ColorTransferAlgorithm
 class HueHoppyManager:
     """Algorithm discovery and loading.
 
-HueHoppyManager scans the `algorithms/` directory and loads available color transfer methods.
-It acts as the central registry for algorithm selection.
-"""
+    HueHoppyManager scans the `algorithms/` directory and loads available color transfer methods.
+    It acts as the central registry for algorithm selection.
+    """
 
     def __init__(self) -> None:
         """Initialize the manager and discover available algorithms."""
@@ -54,9 +54,9 @@ It acts as the central registry for algorithm selection.
                 for attr_name in dir(module):
                     attr = getattr(module, attr_name)
                     if (
-                        isinstance(attr, type) and
-                        issubclass(attr, ColorTransferAlgorithm) and
-                        attr is not ColorTransferAlgorithm
+                        isinstance(attr, type)
+                        and issubclass(attr, ColorTransferAlgorithm)
+                        and attr is not ColorTransferAlgorithm
                     ):
                         algorithm_class = attr
                         break
@@ -105,11 +105,7 @@ It acts as the central registry for algorithm selection.
             return None
 
     def transfer(
-        self,
-        algorithm_name: str,
-        source: np.ndarray,
-        reference: np.ndarray,
-        **kwargs
+        self, algorithm_name: str, source: np.ndarray, reference: np.ndarray, **kwargs
     ) -> np.ndarray:
         """
         Perform color transfer using specified algorithm.
